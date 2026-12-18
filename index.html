@@ -1,34 +1,193 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d12">
-<title>UFC Decode Lab — Preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d14">
+<meta name="description" content="Free UFC event and fight-card tracker.">
+<title>UFC Decode Lab — Events</title>
 <style>
-:root{--bg:#090b10;--panel:#11151d;--panel2:#151b25;--line:#252d3a;--muted:#8e9aab;--text:#edf2f8;--red:#ff4d61;--cyan:#56d9d0;--gold:#efc36a;--green:#8de1a7}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#202b40 0,transparent 43%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:16px 16px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border:1px solid #465368;background:linear-gradient(135deg,#1d2736,#11151d);border-radius:12px;display:grid;place-items:center;color:var(--red);font-weight:950;font-size:15px;letter-spacing:-1px;box-shadow:0 0 26px #ff4d6112}.brand h1{font-size:17px;letter-spacing:.12em;margin:0;font-weight:900}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase}.status{font-size:10px;color:var(--green);border:1px solid #315540;background:#12241b;padding:6px 9px;border-radius:99px;white-space:nowrap}.hero{padding:25px 0 18px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h2{font-size:clamp(26px,5vw,42px);line-height:1.05;letter-spacing:-.04em;margin:9px 0}.hero h2 span{color:var(--red)}.hero p{color:var(--muted);max-width:620px;margin:0}.search{display:flex;gap:8px;margin-top:18px;max-width:680px}.search input{min-width:0;flex:1;background:#10141c;border:1px solid #303a49;border-radius:10px;padding:13px 14px;color:var(--text);outline:none}.search input:focus{border-color:var(--cyan)}.primary{border:0;border-radius:10px;background:var(--red);color:#17080b;font-weight:900;padding:0 17px}.tiny{font-size:10px;color:var(--muted);margin-top:8px}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:14px;margin-top:14px}.card{background:linear-gradient(145deg,#141923,#0f131a);border:1px solid var(--line);border-radius:15px;overflow:hidden}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line)}.cardhead h3{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:0}.mutetag{color:var(--muted);font-size:10px}.eventhero{padding:18px 16px 16px;background:linear-gradient(110deg,#191d28,#12151d 65%,#27161e);border-bottom:1px solid var(--line)}.eventline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill{border:1px solid #3a4657;border-radius:6px;padding:4px 7px;color:#b9c7d9;font-size:10px;font-weight:800;letter-spacing:.06em}.pill.live{border-color:#6c353e;color:#ff8c98;background:#30171c}.eventhero h3{font-size:clamp(22px,4vw,32px);letter-spacing:-.03em;margin:13px 0 4px}.eventhero p{margin:0;color:var(--muted)}.versus{display:grid;grid-template-columns:1fr 44px 1fr;align-items:stretch;padding:14px;gap:8px}.fighter{border:1px solid #303a49;background:#111720;border-radius:12px;padding:14px;min-width:0}.fighter.red{box-shadow:inset 0 2px var(--red)}.fighter.blue{box-shadow:inset 0 2px var(--cyan)}.fighter .rank{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.fighter h4{font-size:clamp(15px,2.4vw,21px);margin:7px 0 2px;line-height:1.1}.fighter p{color:var(--muted);font-size:11px;margin:0}.record{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.record b{font-size:12px;background:#202938;padding:5px 7px;border-radius:6px}.vs{display:grid;place-items:center;color:#677386;font-weight:950;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 14px}.metric{padding:10px;background:#0e1219;border:1px solid var(--line);border-radius:9px}.metric span{display:block;color:var(--muted);font-size:10px}.metric strong{font-size:17px;display:block;margin-top:3px}.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}.tab{border:1px solid #303a49;background:#10151d;color:#aab6c6;padding:7px 10px;border-radius:7px;font-size:11px}.tab.active{border-color:#8a3b48;background:#30171e;color:#ff9ca6}.decodebody{padding:14px}.decodebody h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.num{border:1px solid var(--line);background:#0c1016;border-radius:9px;padding:10px 7px;text-align:center}.num span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.06em}.num strong{display:block;font-size:19px;margin-top:3px}.decode-note{color:var(--muted);font-size:11px;margin:12px 0 0}.connection{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #222a35}.connection:last-child{border-bottom:0}.dot{width:7px;height:7px;background:var(--gold);border-radius:50%;margin-top:6px;flex:none;box-shadow:0 0 10px #efc36a55}.connection strong{font-size:12px;display:block}.connection p{font-size:11px;color:var(--muted);margin:3px 0 0}.score{color:var(--gold);font-size:10px;font-weight:800}.side-stack{display:grid;gap:14px;align-content:start}.cardbody{padding:14px 16px}.fightrow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #222a35}.fightrow:last-child{border:0}.fightrow strong{display:block;font-size:12px}.fightrow small{color:var(--muted);font-size:10px}.fightrow .tag{align-self:center;font-size:10px;color:var(--cyan);border:1px solid #28504e;padding:4px 6px;border-radius:5px;white-space:nowrap}.sources{display:grid;gap:9px}.source{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#cbd5e1}.source span:last-child{color:var(--green)}.notice{background:#111820;border:1px solid #2d3947;border-radius:10px;padding:11px 12px;font-size:10px;color:#9eacbe;margin-top:12px}.notice b{color:#e4edf7}.bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;color:#667387;font-size:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#edf2f8;color:#0b0d12;padding:10px 14px;border-radius:10px;font-weight:800;font-size:12px;box-shadow:0 10px 40px #0008;display:none;max-width:90vw}.toast.show{display:block}@media(max-width:760px){.app{padding:12px 12px 28px}.top{align-items:flex-start}.brand h1{font-size:14px}.status{font-size:9px}.grid{grid-template-columns:1fr}.versus{grid-template-columns:1fr 28px 1fr;padding:10px;gap:5px}.fighter{padding:11px}.fighter h4{font-size:15px}.metrics{padding:0 10px 10px}.numbers{grid-template-columns:repeat(4,1fr)}.hero{padding-top:22px}.primary{padding:0 12px}.search input{font-size:12px}}
-</style></head>
-<body><main class="app">
-<header class="top"><div class="brand"><div class="logo">UDL</div><div><h1>UFC DECODE LAB</h1><p>Fight research • Pattern explorer</p></div></div><div class="status">● INTERACTIVE PREVIEW</div></header>
-<section class="hero"><div class="eyebrow">Research workspace / 001</div><h2>Look closer.<br><span>Connect the data.</span></h2><p>Explore a fight from multiple angles: verified stats, transparent gematria calculations, timeline connections, and your own pre-fight notes.</p><div class="search"><input id="eventSearch" placeholder="Search an event or fighter…" aria-label="Search an event or fighter"><button class="primary" id="searchBtn">SEARCH</button></div><div class="tiny">Demo data for layout preview — search is interactive, not connected to live UFC data yet.</div></section>
-<div class="grid"><section class="card"><div class="cardhead"><h3>Featured matchup</h3><span class="mutetag">MAIN EVENT / DEMO</span></div><div class="eventhero"><div class="eventline"><span class="pill live">EVENT STUDY</span><span class="pill">FIGHTER COMPARISON</span><span class="pill">PRE-FIGHT MODE</span></div><h3 id="eventName">Gaethje vs. Pimblett</h3><p id="eventSub">Sample matchup · Replace with selected event</p></div>
-<div class="versus"><div class="fighter red"><div class="rank">Fighter A / Red corner</div><h4 id="fighterA">Justin Gaethje</h4><p>Lightweight · Sample profile</p><div class="record"><b>26–5</b><b>KO 20</b><b>SUB 1</b></div></div><div class="vs">VS</div><div class="fighter blue"><div class="rank">Fighter B / Blue corner</div><h4 id="fighterB">Paddy Pimblett</h4><p>Lightweight · Sample profile</p><div class="record"><b>22–3</b><b>KO 7</b><b>SUB 10</b></div></div></div>
-<div class="metrics"><div class="metric"><span>Age gap</span><strong>13 yrs</strong></div><div class="metric"><span>Combined bouts</span><strong>56</strong></div><div class="metric"><span>Analysis status</span><strong style="font-size:13px;color:var(--gold)">Unverified</strong></div></div>
-<div class="cardhead"><h3>Gematria calculator</h3><span class="mutetag">LIVE LOCAL MATH</span></div><div class="tabs" id="cipherTabs"><button class="tab active" data-cipher="ordinal">Ordinal</button><button class="tab" data-cipher="reduction">Reduction</button><button class="tab" data-cipher="reverse">Reverse</button><button class="tab" data-cipher="reverseReduction">Reverse Red.</button></div><div class="decodebody"><h4 id="cipherTitle">Name values · Ordinal</h4><div class="numbers"><div class="num"><span>Fighter A</span><strong id="valA">—</strong></div><div class="num"><span>Fighter B</span><strong id="valB">—</strong></div><div class="num"><span>Event phrase</span><strong id="valEvent">—</strong></div><div class="num"><span>UFC</span><strong id="valUfc">—</strong></div></div><p class="decode-note">Letter-only values, spaces ignored. Select a cipher to recalculate. Numbers are arithmetic outputs, not evidence of a causal link or a reliable fight prediction.</p></div></section>
-<aside class="side-stack"><section class="card"><div class="cardhead"><h3>Connection explorer</h3><span class="mutetag">EXAMPLE ONLY</span></div><div class="cardbody" id="connections"><div class="connection"><div class="dot"></div><div><strong>Calendar / date comparison <span class="score">LOW CONFIDENCE</span></strong><p>Compare the event date with each fighter’s birthday and prior fight dates.</p></div></div><div class="connection"><div class="dot"></div><div><strong>Record milestone</strong><p>Show the exact record or streak milestone being referenced, with a source link.</p></div></div><div class="connection"><div class="dot"></div><div><strong>Repeated number</strong><p>Surface matching values, then show the chosen cipher and calculation so it can be checked.</p></div></div><div class="notice"><b>Evidence labels:</b> Verified fact · Calculated value · Interpretation · Prediction · Result</div></div></section>
-<section class="card"><div class="cardhead"><h3>Full fight card</h3><span class="mutetag">PLACEHOLDER</span></div><div class="cardbody"><div class="fightrow"><div><strong id="fight1">Main event — Gaethje / Pimblett</strong><small>Lightweight · sample row</small></div><span class="tag">OPEN ↗</span></div><div class="fightrow"><div><strong>Co-main event</strong><small>Awaiting event data</small></div><span class="tag">ADD</span></div><div class="fightrow"><div><strong>Preliminary bouts</strong><small>Card not connected</small></div><span class="tag">ADD</span></div></div></section>
-<section class="card"><div class="cardhead"><h3>Data sources</h3><span class="mutetag">PLANNED</span></div><div class="cardbody"><div class="sources"><div class="source"><span>Official UFC event data</span><span>Not connected</span></div><div class="source"><span>Fight records / stats</span><span>Not connected</span></div><div class="source"><span>Gematria engine</span><span>Working demo</span></div><div class="source"><span>Pre-fight journal</span><span>Next module</span></div></div><div class="notice">Every future claim should keep its source, calculation, timestamp, and whether it was recorded before the fight.</div></div></section></aside></div>
-<footer class="bottom"><span>UFC DECODE LAB · CONCEPT PREVIEW</span><span>Mobile-first · Dark research UI · Demo values clearly marked</span></footer></main><div class="toast" id="toast"></div>
+:root{color-scheme:dark;--bg:#090d14;--panel:#111925;--line:#29384a;--text:#edf3fb;--muted:#9aa9bb;--red:#ff5267;--cyan:#5de0d5;--gold:#f3c66d;--green:#8fe0a8;--bad:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2b40 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;padding:15px 15px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0 16px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:10px;align-items:center}.logo{width:40px;height:40px;border:1px solid #495b70;border-radius:11px;display:grid;place-items:center;font-weight:950;color:var(--red);background:#151f2c}.brand h1{font-size:15px;letter-spacing:.12em;margin:0}.brand p{font-size:10px;color:var(--muted);margin:2px 0 0;letter-spacing:.08em;text-transform:uppercase}.status{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:99px;white-space:nowrap}.status.ok{color:var(--green);border-color:#315b43}.status.err{color:var(--bad);border-color:#68343b}.intro{padding:22px 0 15px}.eyebrow{font-size:10px;color:var(--cyan);font-weight:800;letter-spacing:.17em;text-transform:uppercase}.intro h2{font-size:clamp(25px,5vw,38px);line-height:1.1;letter-spacing:-.04em;margin:7px 0}.intro p{color:var(--muted);max-width:660px;margin:0}.toolbar{display:flex;gap:8px;margin-top:15px}.search{display:flex;flex:1;min-width:0}.search input{width:100%;min-width:0;background:#101925;border:1px solid #344458;border-radius:10px;color:var(--text);padding:12px 13px;outline:none}.search input:focus{border-color:var(--cyan)}.btn{border:1px solid #3a4a5d;border-radius:9px;padding:10px 13px;background:#182333;color:var(--text);font-weight:750;white-space:nowrap}.btn.primary{background:var(--red);border-color:var(--red);color:#1b080d}.btn:disabled{opacity:.55;cursor:wait}.meta{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 15px;color:var(--muted);font-size:11px}.meta b{color:var(--text)}.hiddennote{color:var(--gold)}.layout{display:grid;grid-template-columns:minmax(270px,.82fr) minmax(0,1.5fr);gap:13px;align-items:start}.panel{background:linear-gradient(145deg,#141e2b,#101722);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 14px;border-bottom:1px solid var(--line)}.panelhead h3{font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:0}.subtle{font-size:10px;color:var(--muted)}.eventlist{max-height:70vh;overflow:auto;padding:5px 9px}.event{display:block;width:100%;text-align:left;padding:12px 10px;border:0;border-bottom:1px solid #253142;background:transparent;color:var(--text);border-radius:8px}.event:last-child{border-bottom:0}.event.selected{background:#202d3e;box-shadow:inset 3px 0 var(--red)}.event strong{display:block;font-size:13px}.event small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.flag{display:inline-block;margin-left:6px;color:var(--gold);font-size:9px;font-weight:800}.empty{padding:22px 15px;color:var(--muted);font-size:12px;text-align:center}.detail{min-height:300px}.detailhero{padding:17px 16px;background:linear-gradient(110deg,#1b2635,#121a26 68%,#2b1820);border-bottom:1px solid var(--line)}.pills{display:flex;flex-wrap:wrap;gap:6px}.pill{font-size:9px;font-weight:800;letter-spacing:.07em;color:#c3d0df;border:1px solid #405066;padding:3px 7px;border-radius:5px}.pill.red{color:#ff9aa5;border-color:#70404a;background:#301b22}.detailhero h2{font-size:clamp(21px,4vw,30px);line-height:1.15;margin:11px 0 3px}.detailhero p{color:var(--muted);margin:0;font-size:11px}.detailbody{padding:14px 16px}.sectiontitle{font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 9px}.bout{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #273344}.bout:last-child{border:0}.bout.cancelled{opacity:.62}.bout.cancelled .names{text-decoration:line-through}.names{font-size:13px;font-weight:750}.bout small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.bouttag{font-size:9px;color:var(--cyan);border:1px solid #315d5b;padding:4px 6px;border-radius:5px;white-space:nowrap}.bouttag.cancel{color:var(--bad);border-color:#70404a}.diff{background:#211d15;border:1px solid #5b4a2b;border-radius:9px;padding:10px 11px;margin-bottom:13px;font-size:11px}.diff strong{color:var(--gold)}.diff ul{margin:6px 0 0;padding-left:17px;color:#d8c8a8}.error{background:#2a171b;border:1px solid #65353d;color:#ffc0c5;border-radius:9px;padding:11px;margin:12px 0;font-size:11px}.notice{padding:11px 13px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}.loading{padding:25px;text-align:center;color:var(--muted);font-size:12px}.foot{margin-top:17px;color:#718095;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.link{color:var(--cyan);text-decoration:none}.link:hover{text-decoration:underline}
+@media(max-width:720px){.app{padding:11px 11px 30px}.layout{grid-template-columns:1fr}.eventlist{max-height:40vh}.top{align-items:flex-start}.status{font-size:9px}.toolbar{align-items:stretch}.btn{padding:9px 10px}.detail{min-height:220px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand"><div class="logo">UDL</div><div><h1>UFC DECODE LAB</h1><p>UFC events · fight-card research</p></div></div><div id="status" class="status">Connecting…</div></header>
+<section class="intro"><div class="eyebrow">Live event schedule</div><h2>Every announced card.<br><span style="color:var(--red)">No demo matchups.</span></h2><p>Browse upcoming UFC events, search by event number or fighter, and load the latest available fight card directly from the data feed.</p>
+<div class="toolbar"><div class="search"><input id="searchInput" type="search" placeholder="Search UFC 336, event name, or fighter…" autocomplete="off" aria-label="Search events and fighters"></div><button class="btn primary" id="refreshBtn">Refresh</button></div>
+<div class="meta"><span><b id="shownCount">0</b> visible</span><span class="hiddennote"><b id="hiddenCount">—</b> events hidden until a named main event is available</span><span id="updatedAt">Not refreshed yet</span></div></section>
+<div class="layout">
+<section class="panel"><div class="panelhead"><h3>Upcoming events</h3><span class="subtle" id="listLabel">Loading</span></div><div id="eventList" class="eventlist"><div class="loading">Loading schedule…</div></div><div class="notice">Events without two identified main-event fighters are hidden until the feed identifies them. Search covers the events and bout names supplied by the feed.</div></section>
+<section class="panel detail"><div id="detailContent"><div class="loading">Choose an event to load its latest card.</div></div></section>
+</div>
+<footer class="foot"><span>UFC DECODE LAB · FREE TRACKER</span><span>Schedule and cards: ESPN public data feed · Dates shown in US Eastern time</span></footer>
+</main>
 <script>
+(() => {
+'use strict';
+const API='https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard';
+const SUMMARY='https://site.api.espn.com/apis/site/v2/sports/mma/ufc/summary?event=';
+const CACHE_KEY='udl_schedule_cache_v4', CARD_KEY='udl_card_history_v3';
 const $=id=>document.getElementById(id);
-let cipher='ordinal';
-const letters={ordinal:v=>v,reduction:v=>((v-1)%9)+1,reverse:v=>27-v,reverseReduction:v=>{let n=27-v;return ((n-1)%9)+1}};
-function gematria(s,kind){let total=0;for(const c of s.toUpperCase()){if(c>='A'&&c<='Z'){let v=c.charCodeAt(0)-64;if(kind==='reverse'||kind==='reverseReduction')v=27-v;total+=v;}}if(kind==='reduction'||kind==='reverseReduction'){return [...String(total)].reduce((a,d)=>a+Number(d),0)===0?0:digitRoot(total)}return total}
-function digitRoot(n){while(n>9){n=String(n).split('').reduce((a,d)=>a+Number(d),0)}return n}
-function updateMath(){const a=$('fighterA').textContent,b=$('fighterB').textContent,e=$('eventName').textContent;const title={ordinal:'Ordinal',reduction:'Reduction',reverse:'Reverse',reverseReduction:'Reverse Reduction'}[cipher];$('cipherTitle').textContent='Name values · '+title;$('valA').textContent=gematria(a,cipher);$('valB').textContent=gematria(b,cipher);$('valEvent').textContent=gematria(e,cipher);$('valUfc').textContent=gematria('UFC',cipher)}
-document.querySelectorAll('[data-cipher]').forEach(btn=>btn.addEventListener('click',()=>{cipher=btn.dataset.cipher;document.querySelectorAll('[data-cipher]').forEach(b=>b.classList.toggle('active',b===btn));updateMath()}));
-function search(){const q=$('eventSearch').value.trim();if(!q){toast('Type a fighter or event to preview the search state.');return}const known={'gaethje':'Justin Gaethje','justin gaethje':'Justin Gaethje','pimblett':'Paddy Pimblett','paddy pimblett':'Paddy Pimblett','malott':'Mike Malott','buckley':'Joaquin Buckley','rosas':'Raul Rosas Jr','barcelos':'Rani Yahya / Barcelos sample'};const k=q.toLowerCase();if(k.includes('malott')||k.includes('buckley')){$('eventName').textContent='Malott vs. Buckley';$('eventSub').textContent='Custom demo view · not live event verification';$('fighterA').textContent='Mike Malott';$('fighterB').textContent='Joaquin Buckley';$('fight1').textContent='Main event — Malott / Buckley';toast('Loaded a demo matchup. Live event lookup is not connected yet.')}else if(k.includes('rosas')||k.includes('barcelos')){$('eventName').textContent='Rosas Jr vs. Barcelos';$('eventSub').textContent='Custom demo view · verify card details';$('fighterA').textContent='Raul Rosas Jr';$('fighterB').textContent='Rani Barcelos';$('fight1').textContent='Matchup — Rosas Jr / Barcelos';toast('Loaded a demo matchup. Live event lookup is not connected yet.')}else if(known[k]){toast('Found a sample fighter name: '+known[k]+'. Search is demo-only for now.')}else{toast('No live results yet — this preview is not connected to UFC data.')}updateMath()}
-$('searchBtn').addEventListener('click',search);$('eventSearch').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
-function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
-updateMath();
-</script></body></html>
+let events=[], visible=[], selectedId=null, search='', busy=false, lastUpdated=null;
+const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateObj=v=>{const d=new Date(v);return Number.isNaN(d.getTime())?null:d};
+const fmtDate=v=>{const d=dateObj(v);return d?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(d):'Date TBA'};
+const easternToday=()=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const o={};parts.forEach(p=>o[p.type]=p.value);return `${o.year}${o.month}${o.day}`};
+const eventDate=e=>e.date||e.competitions?.[0]?.date||null;
+const getComps=e=>Array.isArray(e.competitions)?e.competitions:[];
+const competitorName=c=>c?.athlete?.displayName||c?.athlete?.fullName||c?.displayName||c?.fullName||c?.name||'';
+function getBoutName(comp){
+ const cs=comp?.competitors||[];
+ const names=cs.map(competitorName).filter(Boolean);
+ if(names.length>=2)return names.slice(0,2).join(' vs. ');
+ return comp?.name||comp?.shortName||'';
+}
+function hasRealMainEvent(e){
+ const comps=getComps(e);
+ for(const c of comps){const cs=(c.competitors||[]).map(competitorName).filter(Boolean);if(cs.length>=2 && !cs.some(n=>/^(tbd|to be determined|unknown)$/i.test(n)))return true;}
+ const title=e.name||e.shortName||'';
+ return /\bvs\.?\b/i.test(title)&&!/tbd|to be determined/i.test(title);
+}
+function eventMain(e){
+ const comps=getComps(e);
+ const named=comps.find(c=>(c.competitors||[]).map(competitorName).filter(Boolean).length>=2);
+ if(named)return getBoutName(named);
+ const title=e.name||e.shortName||'';
+ return title.match(/([^:]+?\bvs\.?\s*.+)$/i)?.[1]||'Main event not listed';
+}
+function normalizeEvent(e){
+ return {id:String(e.id||e.uid||e.uid?.split(':').pop()||''),name:e.name||e.shortName||'UFC Event',shortName:e.shortName||'',date:eventDate(e),venue:e.venue?.fullName||e.competitions?.[0]?.venue?.fullName||'',city:[e.venue?.address?.city,e.venue?.address?.state,e.venue?.address?.country].filter(Boolean).join(', '),competitions:getComps(e),raw:e};
+}
+async function fetchJSON(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{const r=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!r.ok)throw new Error(`Feed returned HTTP ${r.status}`);return await r.json();}
+ finally{clearTimeout(timer);}
+}
+function monthRanges(){
+ const now=new Date(),out=[];
+ for(let i=0;i<19;i++){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+i,1));const y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,'0');const last=new Date(Date.UTC(y,d.getUTCMonth()+1,0)).getUTCDate();out.push(`${y}${m}01-${y}${m}${String(last).padStart(2,'0')}`);}
+ return out;
+}
+async function loadSchedule(){
+ if(busy)return;busy=true;$('refreshBtn').disabled=true;$('status').className='status';$('status').textContent='Refreshing…';
+ try{
+  const ranges=monthRanges(),collected=new Map();
+  // ESPN's default scoreboard can be a short window. Month-range requests extend discovery well beyond it.
+  for(let i=0;i<ranges.length;i+=4){
+   const batch=ranges.slice(i,i+4);
+   const results=await Promise.allSettled(batch.map(range=>fetchJSON(`${API}?dates=${range}&limit=500`)));
+   for(const result of results)if(result.status==='fulfilled'){
+    const payload=result.value;
+    for(const e of payload.events||[]){const id=String(e.id||'');if(id)collected.set(id,e);}
+   }
+  }
+  // Include the unfiltered scoreboard response in case ESPN exposes an event omitted by date queries.
+  try{const base=await fetchJSON(`${API}?limit=500`);for(const e of base.events||[]){const id=String(e.id||'');if(id)collected.set(id,e);}}catch(_){}
+  const now=Date.now();
+  const normalized=[...collected.values()].map(normalizeEvent).filter(e=>e.id&&dateObj(e.date)&&dateObj(e.date).getTime()>=now-36*60*60*1000);
+  normalized.sort((a,b)=>dateObj(a.date)-dateObj(b.date));
+  if(!normalized.length)throw new Error('The ESPN feed responded, but no upcoming UFC events were found in the date range. The feed may not publish future cards this far ahead.');
+  events=normalized;
+  localStorage.setItem(CACHE_KEY,JSON.stringify({savedAt:Date.now(),events:events.map(e=>({id:e.id,name:e.name,shortName:e.shortName,date:e.date,venue:e.venue,city:e.city,competitions:e.competitions}))}));
+  lastUpdated=Date.now();renderList();$('status').className='status ok';$('status').textContent='● LIVE FEED';$('updatedAt').textContent='Updated '+new Date(lastUpdated).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  if(selectedId&&events.some(e=>e.id===selectedId))await loadCard(selectedId,false);
+ }catch(err){
+  const cached=readCache();
+  if(!events.length&&cached.length)events=cached;
+  renderList();
+  $('status').className='status err';$('status').textContent=cached.length?'● CACHED DATA':'● FEED ERROR';
+  $('updatedAt').textContent=cached.length?'Showing saved schedule':'Refresh failed';
+  showError(`Could not refresh the live schedule: ${err.message}. ${cached.length?'Showing the last saved schedule instead.':'No saved schedule is available yet.'}`);
+ }finally{busy=false;$('refreshBtn').disabled=false;}
+}
+function readCache(){
+ try{const x=JSON.parse(localStorage.getItem(CACHE_KEY)||'{}');return Array.isArray(x.events)?x.events.map(e=>({...e,raw:e})):[];}catch(_){return [];}
+}
+function showError(message){
+ let box=$('feedError');if(!box){box=document.createElement('div');box.id='feedError';box.className='error';$('eventList').before(box);}box.textContent=message;
+}
+function clearError(){const e=$('feedError');if(e)e.remove();}
+function renderList(){
+ clearError();
+ const future=events.filter(e=>dateObj(e.date)&&dateObj(e.date).getTime()>=Date.now()-36*60*60*1000);
+ const hidden=future.filter(e=>!hasRealMainEvent(e));
+ visible=future.filter(hasRealMainEvent);
+ const q=search.trim().toLowerCase();
+ const filtered=visible.filter(e=>{
+  const text=[e.name,e.shortName,eventMain(e),...e.competitions.map(getBoutName)].join(' ').toLowerCase();
+  return !q||text.includes(q)||e.name.toLowerCase().replace(/[^a-z0-9]/g,'').includes(q.replace(/[^a-z0-9]/g,''));
+ });
+ $('shownCount').textContent=filtered.length;$('hiddenCount').textContent=hidden.length;$('listLabel').textContent=`${filtered.length} shown`;
+ const list=$('eventList');
+ if(!filtered.length){list.innerHTML=`<div class="empty">${q?`No announced event matched “${safe(search)}”. Try “UFC 336” or a fighter's surname.`:'No upcoming event with a confirmed named main event is currently available in the feed.'}</div>`;return;}
+ list.innerHTML=filtered.map(e=>`<button class="event ${e.id===selectedId?'selected':''}" data-id="${safe(e.id)}"><strong>${safe(e.name)}${e.id===selectedId?' <span class="flag">SELECTED</span>':''}</strong><small>${safe(fmtDate(e.date))} · ${safe(e.venue||e.city||'Venue TBA')}<br>${safe(eventMain(e))}</small></button>`).join('');
+ list.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{selectedId=b.dataset.id;renderList();loadCard(selectedId,true);}));
+}
+function getHistory(){try{return JSON.parse(localStorage.getItem(CARD_KEY)||'{}');}catch(_){return {};}}
+function saveHistory(h){try{localStorage.setItem(CARD_KEY,JSON.stringify(h));}catch(_){}}
+function extractCard(payload){
+ const candidates=[];
+ if(payload?.header?.competitions)candidates.push(...payload.header.competitions);
+ if(payload?.event?.competitions)candidates.push(...payload.event.competitions);
+ if(payload?.competitions)candidates.push(...payload.competitions);
+ if(payload?.cards)for(const card of payload.cards)if(card.competitions)candidates.push(...card.competitions);
+ if(payload?.boxscore?.players)candidates.push(...payload.boxscore.players);
+ const seen=new Set();return candidates.filter(c=>{const key=String(c.id||c.uid||c.name||JSON.stringify(c).slice(0,100));if(seen.has(key))return false;seen.add(key);return true;});
+}
+function segmentName(c){
+ const s=c.cardSegment?.description||c.cardSegment?.name||c.type?.text||c.group?.name||'';
+ return /main/i.test(s)?'Main Card':/prelim/i.test(s)?'Preliminary Card':s||'Fight';
+}
+function isCancelled(c){
+ const s=[c.status?.type?.name,c.status?.type?.description,c.status?.displayClock,c.status?.name].join(' ').toLowerCase();
+ return /cancel|postpon|withdraw|scratched/i.test(s)||c.status?.type?.state==='canceled';
+}
+function boutSignature(c){return (c.competitors||[]).map(competitorName).filter(Boolean).sort().join(' vs ').toLowerCase()||String(c.id||c.name||'').toLowerCase();}
+function boutStatus(c){return c.status?.type?.detail||c.status?.type?.description||c.status?.type?.name||'';}
+async function loadCard(id,showLoading=true){
+ const e=events.find(x=>x.id===id)||readCache().find(x=>x.id===id);if(!e)return;
+ selectedId=id;if(showLoading)$('detailContent').innerHTML='<div class="loading">Fetching the latest fight card…</div>';
+ try{
+  const payload=await fetchJSON(SUMMARY+encodeURIComponent(id));
+  let card=extractCard(payload);
+  // Some ESPN summaries put bout-level competitions under the event's nested cards.
+  if(!card.length){const event=payload.header||payload.event||payload;card=event.competitions||[];}
+  const bouts=card.filter(c=>(c.competitors||[]).length>=2||getBoutName(c));
+  if(!bouts.length)throw new Error('ESPN returned the event summary, but no bout list was present. The card may not have been published to ESPN yet.');
+  const previous=getHistory()[id]||null;
+  const current=bouts.map(c=>({key:boutSignature(c),name:getBoutName(c),cancelled:isCancelled(c),segment:segmentName(c)}));
+  const oldKeys=new Set((previous?.bouts||[]).map(b=>b.key)),newKeys=new Set(current.map(b=>b.key));
+  const added=current.filter(b=>!oldKeys.has(b.key)),removed=(previous?.bouts||[]).filter(b=>!newKeys.has(b.key));
+  const changed=previous&&(added.length||removed.length);
+  const history=getHistory();history[id]={viewedAt:Date.now(),bouts:current};saveHistory(history);
+  renderDetail(e,bouts,{added,removed,changed,firstView:!previous});
+ }catch(err){
+  $('detailContent').innerHTML=`<div class="detailhero"><div class="pills"><span class="pill red">EVENT SELECTED</span></div><h2>${safe(e.name)}</h2><p>${safe(fmtDate(e.date))}</p></div><div class="detailbody"><div class="error">Could not load this event’s latest fight card: ${safe(err.message)}</div><button class="btn" id="retryCard">Try again</button></div>`;
+  $('retryCard').addEventListener('click',()=>loadCard(id,true));
+ }
+}
+function renderDetail(e,bouts,diff){
+ const sorted=[...bouts].sort((a,b)=>{
+  const mainA=/main/i.test(segmentName(a))?1:0,mainB=/main/i.test(segmentName(b))?1:0;
+  if(mainA!==mainB)return mainB-mainA;
+  return (a.order?.number||a.order||999)-(b.order?.number||b.order||999);
+ });
+ const hist=diff.changed?`<div class="diff"><strong>Card changed since your last view</strong><ul>${diff.added.map(b=>`<li>Added: ${safe(b.name)}</li>`).join('')}${diff.removed.map(b=>`<li>Removed: ${safe(b.name)}</li>`).join('')}</ul></div>`:diff.firstView?'<div class="notice" style="border:1px solid var(--line);border-radius:8px;margin-bottom:12px">First saved view of this card. Future changes will be compared with this version.</div>':'';
+ const groups={};for(const b of sorted){const s=segmentName(b);(groups[s]??=[]).push(b);}
+ const body=Object.entries(groups).map(([segment,items])=>`<h3 class="sectiontitle" style="margin-top:15px">${safe(segment)}</h3>${items.map(b=>{const names=getBoutName(b)||'Bout details unavailable',cancel=isCancelled(b);return `<div class="bout ${cancel?'cancelled':''}"><div><div class="names">${safe(names)}</div><small>${safe(b.status?.type?.detail||b.note||b.venue?.fullName||'')}</small></div><span class="bouttag ${cancel?'cancel':''}">${cancel?'CANCELLED':safe(b.status?.type?.shortDetail||'BOUT')}</span></div>`;}).join('')}`).join('');
+ $('detailContent').innerHTML=`<div class="detailhero"><div class="pills"><span class="pill red">EVENT CARD</span><span class="pill">LIVE REQUEST</span>${diff.changed?'<span class="pill" style="color:var(--gold)">CARD CHANGED</span>':''}</div><h2>${safe(e.name)}</h2><p>${safe(fmtDate(e.date))} · ${safe(e.venue||e.city||'Venue TBA')}</p><p style="margin-top:6px">Main event: ${safe(eventMain(e))}</p></div><div class="detailbody">${hist}<h3 class="sectiontitle">Full fight card · ${bouts.length} bouts</h3>${body}<div class="notice" style="border:1px solid var(--line);border-radius:8px;margin-top:14px">Card requested: ${new Date().toLocaleString()} · This card is saved on this device for change detection.</div><p style="font-size:10px;color:var(--muted);margin-top:12px"><a class="link" href="https://www.espn.com/mma/" target="_blank" rel="noopener">ESPN MMA</a> · <a class="link" href="https://www.tapology.com/fightcenter" target="_blank" rel="noopener">Check Tapology Fightcenter</a></p></div>`;
+}
+$('searchInput').addEventListener('input',e=>{search=e.target.value;renderList();});
+$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){search=e.target.value;renderList();if(visible.length===1){selectedId=visible[0].id;loadCard(selectedId,true);}}});
+$('refreshBtn').addEventListener('click',loadSchedule);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadSchedule();});
+window.addEventListener('online',loadSchedule);
+loadSchedule();
+setInterval(()=>{if(!document.hidden)loadSchedule();},30*60*1000);
+})();
+</script>
+</body>
+</html>
